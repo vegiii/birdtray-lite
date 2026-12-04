@@ -17,30 +17,17 @@ This fork is meant for my personal use on Fedora KDE and is developed with the h
 
 Installed path: `~/.local/bin/birdtray-lite`
 
-```bash
-gh repo clone vegiii/birdtray-lite ~/Projects/Git/birdtray-lite &&
-~/Projects/Git/birdtray-lite/install.sh
-```
+Requires Git and KDE Plasma 6 on Wayland. On Fedora, the installer uses `sudo` to install missing dependencies. On other distributions, make sure CMake, Make, a C++17 compiler, and the Qt 6.2+ development packages are installed.
 
-To update an existing checkout:
+Run this as your normal user to install or update:
 
 ```bash
-cd ~/Projects/Git/birdtray-lite &&
-git pull --ff-only &&
-./install.sh
+checkout=$(mktemp -d) &&
+git clone https://github.com/vegiii/birdtray-lite.git "$checkout" &&
+"$checkout/install.sh"
 ```
 
-Run as your normal user. The installer installs missing Fedora dependencies using `sudo` and installs under `~/.local`.
-
-For setup scripts, use `./install.sh --yes --no-restart` to accept dependency installation prompts without launching apps or restarting apps, services, or Plasma. Necessary stops still happen safely. Run `./install.sh --help` for options.
-
-Requires KDE Plasma 6 on Wayland. The download installer remains available:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/vegiii/birdtray-lite/main/install.sh | bash
-```
-
-On other distributions, install CMake, Make, a C++17 compiler, Qt 6.2+ development packages, procps and util-linux manually.
+For scripted installs, pass `--yes --no-restart` to accept dependency prompts and skip launches and restarts. Run `"$checkout/install.sh" --help` for all options.
 
 ## Changes from upstream
 
